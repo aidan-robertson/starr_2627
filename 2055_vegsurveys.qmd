@@ -34,13 +34,35 @@ site10a <- read_csv(here("data", "Site10A_2026_CSS_Data.csv"))
 ```{r}
 site10_clean <- site10 %>% clean_names() %>% mutate(nonnative_all = annual_grass_cover + non_native_cover) %>% select(site, native_cover, nonnative_all) %>% 
   pivot_longer(cols = native_cover:nonnative_all, names_to = "type", values_to = "cover") %>% 
-  mutate(mean)
+mutate(type = case_when(type == "nonnative_all" ~ "Non-Native", type == "native_cover" ~ "Native")) %>% group_by(type) %>% mutate(mean = mean(cover)) %>%  select(site, type, mean) %>%  distinct()
+
+site10a_clean <- site10a %>% clean_names() %>% mutate(nonnative_all = annual_grass_cover + non_native_cover) %>% select(site, native_cover, nonnative_all) %>% 
+  pivot_longer(cols = native_cover:nonnative_all, names_to = "type", values_to = "cover") %>% 
+mutate(type = case_when(type == "nonnative_all" ~ "Non-Native", type == "native_cover" ~ "Native")) %>% group_by(type) %>% mutate(mean = mean(cover)) %>%  select(site, type, mean) %>%  distinct()
 ```
 
 #graphs
 ```{r}
 ggplot(site10_clean) + 
-  aes(x = type, y = cover) +
-  geom_col()
+  aes(x = type, y = mean, fill = type) +
+  geom_col() + 
+  scale_fill_manual(values = c("#8CBD37", "#E2824B")) + 
+  labs(x = NULL,
+       y = "Percent Cover") +
+  ggtitle("Site 10") +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none")
+
+ggplot(site10a_clean) + 
+  aes(x = type, y = mean, fill = type) +
+  geom_col() + 
+  scale_fill_manual(values = c("#8CBD37", "#E2824B")) + 
+  labs(x = NULL,
+       y = "Percent Cover") +
+  ggtitle("Site 10A") +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none")
 ```
 
