@@ -1,0 +1,28 @@
+---
+title: "2055_vegsurveys"
+format: html
+editor: visual
+---
+#install packages
+```{r}
+install.packages(c("tidyverse", "readxl", "janitor", "here"))
+```
+
+#packages
+```{r}
+#| message: false
+# general use
+library(tidyverse)
+library(readxl)
+library(here)
+library(janitor)
+```
+
+
+
+```{r}
+fl1_june <- read_xlsx(path = here("data", "june 2026 firebreak, aidan copy 1.xlsx"),
+                      sheet = "FL1")
+site10 <- read.csv(path = here())
+```
+
